@@ -61,6 +61,7 @@ Kategoria C: Gry i rozrywka (najciekawsze na diagramy sekwencji)
 25) Gra Strategiczna 4X (uproszczona, tekstowa): Eksploracja mapy heksagonalnej, rozbudowa osad, drzewko technologii i podstawowe starcia jednostek.
 Kamil Pałka, Aleksander Nowakowski
 26) Silnik Przygodówki Tekstowej (Interactive Fiction Engine): Parser komend, stan świata, ekwipunek gracza i wczytywanie scenariuszy z plików konfiguracyjnych.
+Milena Plebankiewicz, Wiktor Witkowski.
 
 27) Symulator Zarządzania Drużyną Sportową (Manager): Skład zawodników o statystykach, budżet transferowy, plan meczów i symulacja wyników na podstawie atrybutów.
 
