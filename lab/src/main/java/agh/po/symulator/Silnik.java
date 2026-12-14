@@ -1,8 +1,14 @@
 package agh.po.symulator;
 
-public class Silnik extends Komponent{
+public class Silnik extends Komponent {
     int maxObroty;
     int obroty;
+
+    public Silnik(String producent, String model) {
+        super(producent, model);
+        this.maxObroty = 5000;
+        this.obroty = 0;
+    }
 
     public Silnik(String producent, String model, int maxObroty) {
         super(producent, model);
@@ -16,34 +22,31 @@ public class Silnik extends Komponent{
         this.obroty = 0;
     }
 
-    public int uruchom() {
-        obroty = 1500;
-        return obroty;
+    public void uruchom() {
+        this.obroty = 800;
     }
 
-    public int zatrzymaj() {
-        obroty = 0;
-        return obroty;
+    public void zatrzymaj() {
+        this.obroty = 0;
     }
 
-    public void zwiekszObroty(int zmiana) {
-        if (obroty > 0 && zmiana > 0) {
-            obroty = Math.min(maxObroty, obroty + zmiana);
+    public void zwiekszObroty() {
+        if (this.obroty > 0) {
+            this.obroty = Math.min(this.maxObroty, this.obroty + 100);
         }
     }
 
-    public void zmniejszObroty(int zmiana) {
-        if (obroty > 0 && zmiana > 0) {
-            obroty = Math.max(800, obroty - zmiana);
+    public void zmniejszObroty() {
+        if (this.obroty > 0) {
+            this.obroty = Math.max(800, this.obroty - 100);
         }
     }
 
     public int getObroty() {
-        return obroty;
+        return this.obroty;
     }
 
     public int getMaxObroty() {
-        return maxObroty;
+        return this.maxObroty;
     }
-
 }

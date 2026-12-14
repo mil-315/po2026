@@ -21,15 +21,26 @@ public class Samochod {
         this.silnik = new Silnik("Standard", "E1", 6500);
     }
 
+    public Samochod(String model, String nrRejest) {
+        this.stanWlaczenia = false;
+        this.model = model;
+        this.nrRejest = nrRejest;
+        this.predkoscMax = 180.0;
+        this.aktualnaPozycja = new Pozycja(0, 0);
+        this.sprzeglo = new Sprzeglo("Standard", "C1");
+        this.skrzynia = new SkrzyniaBiegow("Standard", "S5", 5, this.sprzeglo);
+        this.silnik = new Silnik("Standard", "E1", 6500);
+    }
+
     public Samochod(String model, String nrRejest, double predkoscMax, Pozycja pozycja, Silnik silnik, SkrzyniaBiegow skrzynia, Sprzeglo sprzeglo) {
         this.stanWlaczenia = false;
         this.model = model;
         this.nrRejest = nrRejest;
         this.predkoscMax = predkoscMax;
-        this.aktualnaPozycja = pozycja;
-        this.silnik = silnik;
-        this.skrzynia = skrzynia;
-        this.sprzeglo = sprzeglo;
+        this.aktualnaPozycja = (pozycja != null) ? pozycja : new Pozycja(0, 0);
+        this.sprzeglo = (sprzeglo != null) ? sprzeglo : new Sprzeglo("Standard", "C1");
+        this.skrzynia = (skrzynia != null) ? skrzynia : new SkrzyniaBiegow("Standard", "S5", 5, this.sprzeglo);
+        this.silnik = (silnik != null) ? silnik : new Silnik("Standard", "E1", 6500);
     }
 
     public void wlacz() {
@@ -65,7 +76,9 @@ public class Samochod {
         if (sprzeglo != null) suma += sprzeglo.getWaga();
         return suma;
     }
-
+    public Sprzeglo getSprzeglo() {
+        return sprzeglo;
+    }
     public double getAktPredkosc() {
         if (!stanWlaczenia || skrzynia == null || skrzynia.getAktBieg() == 0 || silnik == null) {
             return 0.0;
