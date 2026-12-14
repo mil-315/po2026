@@ -10,6 +10,12 @@ public class Samochod {
     private SkrzyniaBiegow skrzynia;
     private Sprzeglo sprzeglo;
 
+    public String getModel() {
+        return model;
+    }
+    public String getNrRejest() {
+        return nrRejest;
+    }
     public Samochod() {
         this.stanWlaczenia = false;
         this.nrRejest = "BRAK";
@@ -87,10 +93,17 @@ public class Samochod {
         return Math.min(predkoscMax, predkosc);
     }
 
+    public Pozycja getPozycja() {
+        return aktualnaPozycja;
+    }
+
     public String getAktPozycja() {
         return aktualnaPozycja != null ? aktualnaPozycja.getPozycja() : "(0.0, 0.0)";
     }
 
+    public Silnik getSilnik() {
+        return silnik;
+    }
     public void wypiszStan() {
         System.out.println("Model: " + model + " | Włączony: " + stanWlaczenia +
                 " | Obroty: " + (silnik != null ? silnik.getObroty() : 0) +
@@ -98,5 +111,9 @@ public class Samochod {
                 " | Sprzęgło wciśnięte: " + (sprzeglo != null && sprzeglo.isWcisniete()) +
                 " | Prędkość: " + getAktPredkosc() +
                 " | Pozycja: " + getAktPozycja());
+    }
+
+    public SkrzyniaBiegow getSkrzynia() {
+        return skrzynia;
     }
 }

@@ -16,7 +16,8 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane prefHeight="650.0" prefWidth="1050.0"
+<BorderPane fx:controller="agh.po.symulatorgui.SamochodController"
+            prefHeight="650.0" prefWidth="1050.0"
             style="-fx-background-color: #ffe4ec;"
             xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1">
@@ -28,9 +29,9 @@
         <Insets top="6.0" right="10.0" bottom="6.0" left="10.0"/>
       </padding>
       <Label text="Samochód" style="-fx-text-fill: #4a0e2e; -fx-font-weight: bold;"/>
-      <ComboBox fx:id="samochodComboBox" prefWidth="160.0" style="-fx-background-color: #fff0f5;"/>
-      <Button fx:id="dodajButton" text="Dodaj nowy" style="-fx-background-color: #ec407a; -fx-text-fill: white;"/>
-      <Button fx:id="usunButton" text="Usuń" style="-fx-background-color: #d81b60; -fx-text-fill: white;"/>
+      <ComboBox fx:id="carComboBox" prefWidth="160.0" style="-fx-background-color: #fff0f5;"/>
+      <Button fx:id="addCarButton" text="Dodaj nowy" style="-fx-background-color: #ec407a; -fx-text-fill: white;"/>
+      <Button fx:id="removeCarButton" text="Usuń" style="-fx-background-color: #d81b60; -fx-text-fill: white;"/>
     </HBox>
   </top>
 
@@ -54,21 +55,20 @@
             </columnConstraints>
 
             <Label text="Model" style="-fx-text-fill: #5c1636;" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-            <TextField fx:id="modelField" editable="false" style="-fx-background-color: #ffffff; -fx-border-color: #f48fb1;" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+            <TextField fx:id="modelTextField" editable="false" style="-fx-background-color: #ffffff; -fx-border-color: #f48fb1;" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
 
             <Label text="Nr rejestracyjny" style="-fx-text-fill: #5c1636;" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-            <TextField fx:id="rejestracjaField" editable="false" style="-fx-background-color: #ffffff; -fx-border-color: #f48fb1;" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            <TextField fx:id="plateTextField" editable="false" style="-fx-background-color: #ffffff; -fx-border-color: #f48fb1;" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
 
             <Label text="Waga" style="-fx-text-fill: #5c1636;" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
-            <TextField fx:id="wagaAutaField" editable="false" style="-fx-background-color: #ffffff; -fx-border-color: #f48fb1;" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+            <TextField fx:id="carWeightTextField" editable="false" style="-fx-background-color: #ffffff; -fx-border-color: #f48fb1;" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
 
             <Label text="Prędkość" style="-fx-text-fill: #5c1636;" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
-            <TextField fx:id="predkoscField" editable="false" style="-fx-background-color: #ffffff; -fx-border-color: #f48fb1;" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+            <TextField fx:id="speedTextField" editable="false" style="-fx-background-color: #ffffff; -fx-border-color: #f48fb1;" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
 
             <HBox spacing="5.0" GridPane.rowIndex="4" GridPane.columnIndex="0" GridPane.columnSpan="2">
-              <Button text="Włącz" style="-fx-background-color: #f06292; -fx-text-fill: white;"/>
-              <Button text="Wyłącz" style="-fx-background-color: #f06292; -fx-text-fill: white;"/>
-              <Button text="Button" style="-fx-background-color: #f48fb1; -fx-text-fill: #4a0e2e;"/>
+              <Button fx:id="startButton" text="Włącz" onAction="#onStartButton" style="-fx-background-color: #f06292; -fx-text-fill: white;"/>
+              <Button fx:id="stopButton" text="Wyłącz" onAction="#onStopButton" style="-fx-background-color: #f06292; -fx-text-fill: white;"/>
             </HBox>
           </GridPane>
         </TitledPane>
@@ -85,20 +85,20 @@
             </columnConstraints>
 
             <Label text="Nazwa" style="-fx-text-fill: #5c1636;" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-            <TextField fx:id="skrzyniaNazwaField" editable="false" style="-fx-background-color: #ffffff; -fx-border-color: #f48fb1;" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+            <TextField fx:id="gearboxNameTextField" editable="false" style="-fx-background-color: #ffffff; -fx-border-color: #f48fb1;" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
 
             <Label text="Cena" style="-fx-text-fill: #5c1636;" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-            <TextField fx:id="skrzyniaCenaField" editable="false" style="-fx-background-color: #ffffff; -fx-border-color: #f48fb1;" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            <TextField fx:id="gearboxPriceTextField" editable="false" style="-fx-background-color: #ffffff; -fx-border-color: #f48fb1;" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
 
             <Label text="Waga" style="-fx-text-fill: #5c1636;" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
-            <TextField fx:id="skrzyniaWagaField" editable="false" style="-fx-background-color: #ffffff; -fx-border-color: #f48fb1;" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+            <TextField fx:id="gearboxWeightTextField" editable="false" style="-fx-background-color: #ffffff; -fx-border-color: #f48fb1;" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
 
             <Label text="Bieg" style="-fx-text-fill: #5c1636;" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
-            <TextField fx:id="biegField" editable="false" style="-fx-background-color: #ffffff; -fx-border-color: #f48fb1;" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+            <TextField fx:id="gearTextField" editable="false" style="-fx-background-color: #ffffff; -fx-border-color: #f48fb1;" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
 
             <HBox spacing="5.0" GridPane.rowIndex="4" GridPane.columnIndex="0" GridPane.columnSpan="2">
-              <Button text="Zwiększ bieg" style="-fx-background-color: #f06292; -fx-text-fill: white;"/>
-              <Button text="Zmniejsz bieg" style="-fx-background-color: #f06292; -fx-text-fill: white;"/>
+              <Button fx:id="gearUpButton" text="Zwiększ bieg" onAction="#onGearUpButton" style="-fx-background-color: #f06292; -fx-text-fill: white;"/>
+              <Button fx:id="gearDownButton" text="Zmniejsz bieg" onAction="#onGearDownButton" style="-fx-background-color: #f06292; -fx-text-fill: white;"/>
             </HBox>
           </GridPane>
         </TitledPane>
@@ -115,20 +115,20 @@
             </columnConstraints>
 
             <Label text="Nazwa" style="-fx-text-fill: #5c1636;" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-            <TextField fx:id="silnikNazwaField" editable="false" style="-fx-background-color: #ffffff; -fx-border-color: #f48fb1;" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+            <TextField fx:id="engineNameTextField" editable="false" style="-fx-background-color: #ffffff; -fx-border-color: #f48fb1;" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
 
             <Label text="Cena" style="-fx-text-fill: #5c1636;" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-            <TextField fx:id="silnikCenaField" editable="false" style="-fx-background-color: #ffffff; -fx-border-color: #f48fb1;" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            <TextField fx:id="enginePriceTextField" editable="false" style="-fx-background-color: #ffffff; -fx-border-color: #f48fb1;" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
 
             <Label text="Waga" style="-fx-text-fill: #5c1636;" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
-            <TextField fx:id="silnikWagaField" editable="false" style="-fx-background-color: #ffffff; -fx-border-color: #f48fb1;" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+            <TextField fx:id="engineWeightTextField" editable="false" style="-fx-background-color: #ffffff; -fx-border-color: #f48fb1;" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
 
             <Label text="Obroty" style="-fx-text-fill: #5c1636;" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
-            <TextField fx:id="obrotyField" editable="false" style="-fx-background-color: #ffffff; -fx-border-color: #f48fb1;" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+            <TextField fx:id="rpmTextField" editable="false" style="-fx-background-color: #ffffff; -fx-border-color: #f48fb1;" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
 
             <HBox spacing="5.0" GridPane.rowIndex="4" GridPane.columnIndex="0" GridPane.columnSpan="2">
-              <Button text="Dodaj gazu" style="-fx-background-color: #f06292; -fx-text-fill: white;"/>
-              <Button text="Ujmij gazu" style="-fx-background-color: #f06292; -fx-text-fill: white;"/>
+              <Button fx:id="rpmUpButton" text="Dodaj gazu" onAction="#onRpmUpButton" style="-fx-background-color: #f06292; -fx-text-fill: white;"/>
+              <Button fx:id="rpmDownButton" text="Ujmij gazu" onAction="#onRpmDownButton" style="-fx-background-color: #f06292; -fx-text-fill: white;"/>
             </HBox>
           </GridPane>
         </TitledPane>
@@ -145,20 +145,20 @@
             </columnConstraints>
 
             <Label text="Nazwa" style="-fx-text-fill: #5c1636;" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-            <TextField fx:id="sprzegloNazwaField" editable="false" style="-fx-background-color: #ffffff; -fx-border-color: #f48fb1;" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+            <TextField fx:id="clutchNameTextField" editable="false" style="-fx-background-color: #ffffff; -fx-border-color: #f48fb1;" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
 
             <Label text="Cena" style="-fx-text-fill: #5c1636;" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-            <TextField fx:id="sprzegloCenaField" editable="false" style="-fx-background-color: #ffffff; -fx-border-color: #f48fb1;" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            <TextField fx:id="clutchPriceTextField" editable="false" style="-fx-background-color: #ffffff; -fx-border-color: #f48fb1;" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
 
             <Label text="Waga" style="-fx-text-fill: #5c1636;" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
-            <TextField fx:id="sprzegloWagaField" editable="false" style="-fx-background-color: #ffffff; -fx-border-color: #f48fb1;" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+            <TextField fx:id="clutchWeightTextField" editable="false" style="-fx-background-color: #ffffff; -fx-border-color: #f48fb1;" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
 
             <Label text="Stan" style="-fx-text-fill: #5c1636;" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
-            <TextField fx:id="sprzegloStanField" editable="false" style="-fx-background-color: #ffffff; -fx-border-color: #f48fb1;" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+            <TextField fx:id="clutchStateTextField" editable="false" style="-fx-background-color: #ffffff; -fx-border-color: #f48fb1;" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
 
             <HBox spacing="5.0" GridPane.rowIndex="4" GridPane.columnIndex="0" GridPane.columnSpan="2">
-              <Button text="Naciśnij" style="-fx-background-color: #f06292; -fx-text-fill: white;"/>
-              <Button text="Zwolnij" style="-fx-background-color: #f06292; -fx-text-fill: white;"/>
+              <Button fx:id="clutchPressButton" text="Naciśnij" onAction="#onClutchPressButton" style="-fx-background-color: #f06292; -fx-text-fill: white;"/>
+              <Button fx:id="clutchReleaseButton" text="Zwolnij" onAction="#onClutchReleaseButton" style="-fx-background-color: #f06292; -fx-text-fill: white;"/>
             </HBox>
           </GridPane>
         </TitledPane>
@@ -168,13 +168,13 @@
 
   <!-- ŚRODEK: różowy obszar mapy z jednym elementem auta (obrazek + napis Car) -->
   <center>
-    <Pane fx:id="mapaPane" style="-fx-background-color: #f8a5c2;">
+    <Pane fx:id="mapPane" style="-fx-background-color: #f8a5c2;">
       <Label text="Mapa" layoutX="10.0" layoutY="8.0" style="-fx-text-fill: #4a0e2e; -fx-font-weight: bold;"/>
 
       <Label fx:id="autoLabel" text="Car" contentDisplay="TOP" layoutX="14.0" layoutY="32.0"
              style="-fx-text-fill: #4a0e2e; -fx-font-weight: bold;">
         <graphic>
-          <ImageView fitWidth="208.0" preserveRatio="true">
+          <ImageView fx:id="carImageView" fitWidth="208.0" preserveRatio="true">
             <image>
               <Image url="@car.png"/>
             </image>
@@ -185,3 +185,4 @@
   </center>
 
 </BorderPane>
+
